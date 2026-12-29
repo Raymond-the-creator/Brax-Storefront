@@ -1,254 +1,440 @@
-<!Doctype html>
+<!doctype html>
 <html lang="en-US">
- <head>
-   <meta charset="UTF-8">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>
-     Brax Jewelers
-    </title>
-
-   <link rel="stylesheet" href="Braxwebsiteheader.css">
-   <link rel="stylesheet" href="mediaquery.css">
-   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Brax Jewelers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #b8964e;
+      --gold-dark: #8a6f3d;
+      --ivory: #faf7f2;
+      --champagne: #e8dcc6;
+      --ink: #181714;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: "Montserrat", sans-serif;
+    }
+    img { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      height: 96px;
+      background: rgba(250,247,242,.96);
+      border-bottom: 1px solid rgba(184,150,78,.35);
+      display: grid;
+      grid-template-columns: 96px 1fr 96px;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .menu-button {
+      width: 44px;
+      height: 44px;
+      margin-left: 28px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-content: center;
+      gap: 6px;
+    }
+    .menu-button span { width: 25px; height: 1px; background: var(--gold); }
+    .brand { text-align: center; }
+    .brand-name {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 38px;
+      line-height: .9;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .brand-motto {
+      color: var(--gold-dark);
+      margin-top: 8px;
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+    .search-wrap { max-width: 1120px; margin: 22px auto 0; padding: 0 24px; }
+    .searchbar { position: relative; }
+    .searchbar input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid rgba(184,150,78,.55);
+      border-radius: 2px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 0 18px 0 48px;
+      outline: none;
+    }
+    .searchbar input:focus { border-color: var(--gold); }
+    .searchbar::before {
+      content: "";
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      left: 20px;
+      top: 15px;
+      z-index: 1;
+    }
+    .searchbar::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 1.5px;
+      background: var(--gold);
+      left: 32px;
+      top: 29px;
+      transform: rotate(45deg);
+      z-index: 1;
+    }
+    .hero {
+      max-width: 1120px;
+      margin: 22px auto 56px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      min-height: 520px;
+    }
+    .hero-photo { overflow: hidden; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-copy {
+      background: var(--champagne);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 44px 38px;
+    }
+    .hero-copy h1 {
+      margin: 0;
+      color: var(--gold-dark);
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: .98;
+      font-weight: 600;
+    }
+    .hero-copy h1 span { display: block; }
+    .hero-copy h1 span:last-child {
+      margin-top: 22px;
+      font-family: "Montserrat", sans-serif;
+      font-size: 12px;
+      line-height: 1.8;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .hero-actions { display: flex; gap: 12px; margin-top: 38px; }
+    .outline-button {
+      min-width: 210px;
+      min-height: 52px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-dark);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .outline-button:hover { background: var(--gold); color: var(--white); }
+    .gallery-banner { background: #080808; border-top: 1px solid #080808; }
+    .gallery-banner img { width: 100%; max-height: 430px; object-fit: cover; }
+    .collection { max-width: 1120px; margin: 0 auto; padding: 70px 24px 82px; }
+    .collection-heading {
+      border-bottom: 1px solid rgba(184,150,78,.45);
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      text-align: center;
+      color: var(--gold-dark);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 34px;
+      font-weight: 600;
+    }
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+    .product-card {
+      background: var(--white);
+      border: 1px solid rgba(184,150,78,.22);
+      min-width: 0;
+      transition: transform .2s, border-color .2s;
+    }
+    .product-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .product-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+    .product-info { min-height: 92px; padding: 13px 12px 16px; text-align: center; }
+    .product-name {
+      min-height: 38px;
+      color: var(--ink);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 16px;
+      line-height: 1.15;
+    }
+    .product-price { color: var(--gold-dark); margin-top: 7px; font-size: 13px; font-weight: 600; }
+    .service-band {
+      background: #171717;
+      color: var(--champagne);
+      padding: 50px 24px 44px;
+    }
+    .offer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .offer {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      border-right: 1px solid rgba(232,220,198,.18);
+      padding: 18px 28px;
+    }
+    .offer:last-child { border-right: 0; }
+    .offer img { width: 76px; height: 76px; object-fit: contain; }
+    .offer-text { font-family: "Cormorant Garamond", serif; font-size: 20px; line-height: 1.2; }
+    .learn-more { display: block; margin-top: 10px; color: var(--white); font-family: "Montserrat", sans-serif; font-size: 10px; }
+    .band-copy {
+      max-width: 760px;
+      margin: 28px auto 0;
+      text-align: center;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      line-height: 1.45;
+    }
+    .band-copy .outline-button { display: block; margin: 24px auto 0; color: var(--champagne); border-color: var(--champagne); }
+    .company-services { background: var(--gold); }
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 430px;
+    }
+    .service-row:nth-child(even) .service-image { order: 2; }
+    .service-image img { width: 100%; height: 100%; object-fit: cover; }
+    .service-copy {
+      background: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 12%;
+      color: var(--gold-dark);
+    }
+    .service-copy h2 {
+      margin: 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1;
+    }
+    .service-copy h3 {
+      margin: 12px 0 24px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 24px;
+    }
+    .service-copy p { max-width: 560px; margin: 0 0 28px; color: #5d5547; font-size: 13px; line-height: 1.8; }
+    .price-ranges {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: var(--champagne);
+      color: var(--gold-dark);
+    }
+    .price {
+      min-height: 82px;
+      border-right: 1px solid rgba(184,150,78,.35);
+      display: grid;
+      place-content: center;
+      text-align: center;
+    }
+    .price h3 { margin: 0 0 4px; font-family: "Cormorant Garamond", serif; font-size: 16px; }
+    .price p { margin: 0; font-size: 14px; font-weight: 600; }
+    .payment-band { padding-top: 44px; }
+    .closing-ad img { width: 100%; max-height: 500px; object-fit: cover; }
+    footer { background: #171717; color: var(--champagne); padding: 38px 24px; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; font-family: "Cormorant Garamond", serif; font-size: 16px; }
+    .footer-meta { margin-top: 24px; text-align: center; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .footer-meta p { margin: 7px 0; }
+    @media (max-width: 900px) {
+      .topbar { height: 78px; grid-template-columns: 72px 1fr 72px; }
+      .menu-button { margin-left: 16px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero-photo { height: 390px; }
+      .hero-copy { min-height: 360px; }
+      .product-row { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .offer-grid { grid-template-columns: 1fr; }
+      .offer { border-right: 0; border-bottom: 1px solid rgba(232,220,198,.18); }
+      .service-row { grid-template-columns: 1fr; }
+      .service-row:nth-child(even) .service-image { order: 0; }
+      .service-image { height: 360px; }
+      .price-ranges { grid-template-columns: repeat(3,1fr); }
+    }
+    @media (max-width: 560px) {
+      .topbar { grid-template-columns: 60px 1fr 60px; }
+      .brand-name { font-size: 30px; }
+      .brand-motto { font-size: 7px; }
+      .search-wrap { margin-top: 12px; padding: 0 12px; }
+      .hero { margin-top: 12px; margin-bottom: 32px; padding: 0 12px; }
+      .hero-photo { height: 290px; }
+      .hero-copy { padding: 42px 18px 34px; }
+      .hero-actions { width: 100%; flex-direction: column; }
+      .outline-button { width: 100%; }
+      .collection { padding: 44px 12px 58px; }
+      .collection-heading { font-size: 27px; }
+      .product-row { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+      .product-info { min-height: 86px; }
+      .offer { padding: 14px 18px; }
+      .service-image { height: 280px; }
+      .service-copy { padding: 44px 20px; }
+      .price-ranges { grid-template-columns: repeat(2,1fr); }
+      .footer-links { gap: 14px 20px; }
+    }
+  </style>
 </head>
-
 <body>
-  <header>
-    <nav>
-    <div class="left-side">
-      <svg class="navicons" viewBox="0 0 24 24" fill="none" stroke="#B8964E" stroke-width="2.5" stroke-linecap="round">
-        <path d="M4 6h16M4 12h16M4 18h16" /><span class="info">Menu</span></svg>
-      </div>
-      <div class="middle-side">
-        <p class="company-name">Brax</p>
-        <p class="company-motto">Fine Jewelry Since 2005 </p>
-      </div> <!--Middle side of menu End -->
-  
-    <div class="right-side">hello</div>
-   </nav> 
+  <header class="topbar">
+    <button class="menu-button" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="brand">
+      <div class="brand-name">Brax</div>
+      <div class="brand-motto">Fine Jewelry Since 2005</div>
+    </div>
   </header>
-    <section><!-- Searchbar -->
-    <form class="searchbar">
-      <label for="searchbar"></label>
-      <input type="search" name="searchbar" id="searchbar" placeholder="search">
+
+  <section class="search-wrap">
+    <form class="searchbar" role="search">
+      <input id="searchbar" type="search" name="searchbar" placeholder="Search">
     </form>
-    </section><!-- Searchbar -->
+  </section>
+
   <main>
-    <div class="herobody">
-      <div class="hero-image"><img id="heropic"  src="braxheroimage.jpg" ></div>
-    <div class="hero-info">
-      <h1 class="intro">
-        <span  class="introline1">Sophistication That Feels Like You.</span>
-        <span class="introline2">Elegant Ring Collections Curated For Your Taste. </span>
-      </h1>
-    </div>
-        
-        <div class="hero-buttons"><button class="designbutton"> Design Your
-  Ring</button>
-<button class="appointmentbutton"> Make An
-  Appointment</button>
+    <section class="hero">
+      <div class="hero-photo"><img src="braxheroimage.jpg" alt="Brax jewelry"></div>
+      <div class="hero-copy">
+        <h1><span>Sophistication That Feels Like You.</span><span>Elegant Ring Collections Curated For Your Taste.</span></h1>
+        <div class="hero-actions">
+          <button class="outline-button">Design Your Ring</button>
+          <button class="outline-button">Make An Appointment</button>
         </div>
-    </div>
+      </div>
+    </section>
+
+    <section class="gallery-banner"><img src="ads1.jpg" alt="Jewelry gallery"></section>
+
+    <section class="collection">
+      <h2 class="collection-heading">Elegant &amp; Sophisticated options to suit your personal style</h2>
+      <div class="product-row">
+        <article class="product-card"><img src="product01.jpg" alt="Vitorre Ring"><div class="product-info"><div class="product-name">Vitorre Ring</div><div class="product-price">$450</div></div></article>
+        <article class="product-card"><img src="product02.jpg" alt="Leila Sterling Ring"><div class="product-info"><div class="product-name">Leila Sterling Ring</div><div class="product-price">$1200</div></div></article>
+        <article class="product-card"><img src="product03.jpg" alt="Jasmine Sterling Ring"><div class="product-info"><div class="product-name">Jasmine Sterling Ring</div><div class="product-price">$800</div></div></article>
+        <article class="product-card"><img src="product04.jpg" alt="Auburn 14KT Gold Ring"><div class="product-info"><div class="product-name">Auburn 14KT Gold Ring</div><div class="product-price">$950</div></div></article>
+        <article class="product-card"><img src="product05.jpg" alt="Tila 14KT Gold Ring"><div class="product-info"><div class="product-name">Tila 14KT Gold Ring</div><div class="product-price">$600</div></div></article>
+        <article class="product-card"><img src="product06.jpg" alt="Aficionado 18KT White Gold Ring"><div class="product-info"><div class="product-name">Aficionado 18KT White Gold Ring</div><div class="product-price">$1400</div></div></article>
+        <article class="product-card"><img src="product07.jpg" alt="Anabela Chan-Emerald Ring"><div class="product-info"><div class="product-name">Anabela Chan-Emerald Ring</div><div class="product-price">$450</div></div></article>
+        <article class="product-card"><img src="product08.jpg" alt="Shay-Eternity Ring"><div class="product-info"><div class="product-name">Shay-Eternity Ring</div><div class="product-price">$1200</div></div></article>
+        <article class="product-card"><img src="product09.jpg" alt="Anabela Chan-Aqua Poseidon Ring"><div class="product-info"><div class="product-name">Anabela Chan-Aqua Poseidon Ring</div><div class="product-price">$800</div></div></article>
+        <article class="product-card"><img src="product10.jpg" alt="Anabela Chan-18KT Red Gold Ring"><div class="product-info"><div class="product-name">Anabela Chan-18KT Red Gold Ring</div><div class="product-price">$950</div></div></article>
+        <article class="product-card"><img src="product11.jpg" alt="Vitorre Ring"><div class="product-info"><div class="product-name"></div><div class="product-price">$600</div></div></article>
+        <article class="product-card"><img src="product12.jpg" alt="Platinum Ring"><div class="product-info"><div class="product-name">Platinum</div><div class="product-price">$1400</div></div></article>
+      </div>
+      <div class="product-row">
+        <article class="product-card"><img src="product11.jpg" alt="Shay Ruby & Diamond Bracelet"><div class="product-info"><div class="product-name">Shay Ruby &amp; Diamond Bracelet</div><div class="product-price">$30,000</div></div></article>
+        <article class="product-card"><img src="product12.jpg" alt="Cartier-Diamond Turquoise Bracelet"><div class="product-info"><div class="product-name">Cartier-Diamond Turquoise Bracelet</div><div class="product-price">$12,000</div></div></article>
+        <article class="product-card"><img src="product13.jpg" alt="Cartier Diamond Bracelet"><div class="product-info"><div class="product-name">Cartier Diamond Bracelet</div><div class="product-price">$20,000</div></div></article>
+        <article class="product-card"><img src="product14.jpg" alt="KWIAT 18KT White Gold Bracelet"><div class="product-info"><div class="product-name">KWIAT - 18KT White Gold Bracelet</div><div class="product-price">$95,000</div></div></article>
+        <article class="product-card"><img src="product15.jpg" alt="Mio Harutaka Diamond Bracelet"><div class="product-info"><div class="product-name">Mio Harutaka - Diamond Bracelet</div><div class="product-price">$60,000</div></div></article>
+        <article class="product-card"><img src="product16.jpg" alt="Anabela Chan Blush Saphire Necklace"><div class="product-info"><div class="product-name">Anabela Chan - Blush Saphire Necklace</div><div class="product-price">$14,000</div></div></article>
+        <article class="product-card"><img src="product17.jpg" alt="HYT Colombian Emerald Necklace"><div class="product-info"><div class="product-name">HYT - Colombian Emerald Necklace</div><div class="product-price">$500,000</div></div></article>
+        <article class="product-card"><img src="product18.jpg" alt="Yoko London 18KT White Gold Necklace"><div class="product-info"><div class="product-name">YOKO London-18KT WhiteGold Necklace</div><div class="product-price">$40,000</div></div></article>
+        <article class="product-card"><img src="product19.jpg" alt="HYT 18KT White Gold Diamond Necklace"><div class="product-info"><div class="product-name">HYT - 18KT White Gold &amp; Diamond Necklace</div><div class="product-price">$800,000</div></div></article>
+        <article class="product-card"><img src="product20.jpg" alt="HYT Platinum Diamond Necklace"><div class="product-info"><div class="product-name">HYT - Platinum And Diamond Necklace</div><div class="product-price">$95,000</div></div></article>
+      </div>
+    </section>
+
+    <section class="service-band">
+      <div class="offer-grid">
+        <div class="offer"><img src="guarantee-svg.png" alt="Diamond icon"><div class="offer-text">BRAX GIRL GUARANTEE<a class="learn-more">Learn More...</a></div></div>
+        <div class="offer"><img src="warranty-svg.png" alt="Warranty icon"><div class="offer-text">BRAX GIRL WARRANTY<a class="learn-more">Learn More...</a></div></div>
+        <div class="offer"><img src="promise-svg.png" alt="Promise icon"><div class="offer-text">BRAX GIRL PROMISE<a class="learn-more">Learn More...</a></div></div>
+      </div>
+      <div class="band-copy">
+        <p>Brax prides itself on quality, not only in regards to our jewelry, but also the care we provide for each and every customer that shops with us.</p>
+        <button class="outline-button">View services</button>
+      </div>
+    </section>
+
+    <section class="company-services">
+      <div class="service-row">
+        <div class="service-image"><img src="ads2.jpg" alt="Couple"></div>
+        <div class="service-copy">
+          <h2>Brax Fine Jewelry</h2><h3>since 2005</h3>
+          <p>Welcome to Brax Jewelers, where since 2005 we've built our reputation on providing the finest diamond engagement rings and jewelry with complete transparency, honest guidance, and exceptional customer service that has earned the trust of thousands of satisfied customers throughout Orange County.<br>Our experienced jewelry consultants are dedicated to helping you find the perfect piece through personalized, step-by-step guidance and professional expertise, ensuring you receive outstanding quality and value while becoming part of our extended family of happy customers.</p>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-image"><img src="consultation.jpg" alt="Consultation"></div>
+        <div class="service-copy">
+          <h2>Consult with a</h2><h3>jewelry specialist</h3>
+          <p>We understand that picking the right piece of jewelry can be tricky at times. Let our team our expert jewelry specialists guide you with your jewelry buying journey.</p>
+          <button class="outline-button">BOOK AN APPOINTMENT</button>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-image"><img src="customisation-img.jpg" alt="Custom jewellery"></div>
+        <div class="service-copy">
+          <h2>Create a Unqiue</h2><h3>custom designed piece</h3>
+          <p>Explore the endless possibilities of gorgeous jewelry with a hand crafted piece from our talented team of designers. Whether looking for someone special or as a treat for yourself, this new addition will be ready for stunning looks in no time.</p>
+          <button class="outline-button">DESIGN YOUR RING</button>
+        </div>
+      </div>
+      <div class="service-row">
+        <div class="service-image"><img src="braxrings.jpg" alt="Brax rings"></div>
+        <div class="service-copy">
+          <h2>Dazzling Engagement</h2><h3>at your fingertips</h3>
+          <p>Celebrate your love with a stunning engagement ring from our collection. With so many styles and designs to choose from, you can find the perfect ring to symbolize this next chapter in your life.</p>
+          <button class="outline-button">Shop Rings Now</button>
+        </div>
+      </div>
+      <div class="price-ranges">
+        <div class="price"><h3>Jewellery Under</h3><p>$100</p></div>
+        <div class="price"><h3>Jewellery Under</h3><p>$250</p></div>
+        <div class="price"><h3>Jewellery Under</h3><p>$5,000</p></div>
+        <div class="price"><h3>Jewellery Under</h3><p>$100,000</p></div>
+        <div class="price"><h3>Jewellery Under</h3><p>$200,000</p></div>
+        <div class="price"><h3>Jewellery Over</h3><p>$500,000,000</p></div>
+      </div>
+    </section>
+
+    <section class="service-band payment-band">
+      <div class="offer-grid">
+        <div class="offer"><img src="financialoption-svg.png" alt="Financial options icon"><div class="offer-text">FINANCING OPTIONS<a class="learn-more">Learn More...</a></div></div>
+        <div class="offer"><img src="maintenance-svg.png" alt="Jewelry repair icon"><div class="offer-text">JEWELRY REPAIR<a class="learn-more">Learn More...</a></div></div>
+        <div class="offer"><img src="watch-svg.png" alt="Watch repair icon"><div class="offer-text">WATCH REPAIR<a class="learn-more">Learn More...</a></div></div>
+      </div>
+      <div class="band-copy">
+        <p>Whether you're looking to get a precious ring shining like new again or in search watch repairs, we offer a wide range of in-house services to get your jewelry looking perfect once again.</p>
+        <button class="outline-button">View all services</button>
+      </div>
+    </section>
+
+    <section class="closing-ad"><img src="braxmain.jpg" alt="Diamond ring"></section>
   </main>
-  <section class="ads">
-  <img src="ads1.JPG" alt='jewerlygallery'>
-</section> <!-- Ads -->
- <section class="marketing-section">
-       <div class="marketingmotto">
-         <p>Elegant & Sophisticated options to suit your personal style</p>
-       </div>
 
-       <div class="ring-scroller">
-         <div class="ring-card"><img src="product01.jpg" alt=" Vitorre Ring"><p> Vitorre Ring</p><p>$450</p></div>
-
-         <div class="ring-card"><img src="product02.jpg" alt=" Leila Sterling Ring"><p>Leila Sterling Ring</p><p>$1200</p></div>
-
-         <div class="ring-card"><img src="product03.jpg" alt=" Jasmine Sterling Ring"><p>Jasmine Sterling Ring</p><p>$800</p></div>
-
-         <div class="ring-card"><img src="product04.jpg" alt=" Auburn 14KT Gold Ring"><p>Auburn 14KT Gold Ring</p><p>$950</p></div>
-
-         <div class="ring-card"><img src="product05.jpg" alt=" Tila 14KT Gold Ring"><p>Tila 14KT Gold Ring</p><p>$600</p></div>
-
-         <div class="ring-card"><img src="product06.jpg" alt=" Aficionado 18KT White Gold Ring"><p>Aficionado 18KT White Gold Ring</p><p>$1400</p></div>
-
-         <div class="ring-card"><img src="product07.jpg" alt=" Anabela Chan-Lotus Emerald Ring"><p>Anabela Chan-Emerald Ring</p><p>$450</p></div>
-
-         <div class="ring-card"><img src="product08.jpg" alt=" Shay-Eternity Ring Ring"><p>Shay-Eternity Ring</p><p>$1200</p></div>
-
-         <div class="ring-card"><img src="product09.jpg" alt=" Anabela Chan-Lotus Emerald Ring"><p>Anabela Chan-Aqua Poseidon Ring</p><p>$800</p></div>
-
-         <div class="ring-card"><img src="product10.jpg" alt=" Anabela Chan-18KT Gold Vermilion Ring"><p>Anabela Chan-18KT Red Gold Ring</p><p>$950</p></div>
-
-         <div class="ring-card"><img src="product11.jpg" alt=" Vitorre Ring"><p></p><p>$600</p></div>
-
-         <div class="ring-card"><img src="product12.jpg" alt=" Vitorre Ring"><p>Platinum</p><p>$1400</p></div>
-       </div>
-
-       <div class="ring-scroller">
-         <div class="ring-card"><img src="product11.jpg" alt=" Shay Ruby & Diamond Bracelet"><p>Shay Ruby & Diamond Bracelet</p><p>$30,000</p></div>
-
-         <div class="ring-card"><img src="product12.jpg" alt=" Cartier-Diamond Turquoise And Emerald Bracelet"><p>Cartier-Diamond Turquoise Bracelet</p><p>$12,000</p></div>
-
-         <div class="ring-card"><img src="product13.jpg" alt=" Cartier Diamond Bracelet"><p>Cartier Diamond Bracelet</p><p>$20,000</p></div>
-
-         <div class="ring-card"><img src="product14.jpg" alt=" KWIAT - 18KT White Gold &  Diamond Bracelet"><p>KWIAT - 18KT White Gold Bracelet</p><p>$95,000</p></div>
-
-         <div class="ring-card"><img src="product15.jpg" alt=" Mio Harutaka - Diamond Bracelet"><p>Mio Harutaka - Diamond Bracelet</p><p>$60,000</p></div>
-
-         <div class="ring-card"><img src="product16.jpg" alt=" Anabela Chan - Blush Tutti Frutti Saphire Necklace"><p>Anabela Chan - Blush Saphire Necklace</p><p>$14,000</p></div>
-
-         <div class="ring-card"><img src="product17.jpg" alt=" HYT - Colombian Muzo Emerald And Diamond Necklace"><p>HYT - Colombian Emerald Necklace</p><p>$500,000</p></div>
-
-         <div class="ring-card"><img src="product18.jpg" alt=" YOKO London - 18KT White Gold South Sea Pearl & Diamond Necklace"><p>YOKO London-18KT WhiteGold Necklace </p><p>$40,000</p></div>
-
-         <div class="ring-card"><img src="product19.jpg" alt=" HYT - 18KT White Gold & Diamond Necklace"><p>HYT - 18KT White Gold & Diamond Necklace</p><p>$800,000</p></div>
-
-         <div class="ring-card"><img src="product20.jpg" alt=" HYT - Platinum And Diamond Necklace"><p>HYT - Platinum And Diamond Necklace</p><p>$95,000</p></div>
-     </section>  <!--  Marketing-section -->
- <section class="guarantee-offers">
-   <div class="offers">
-     <div class="offers-content">
-       <img class="svgs" src="guarantee-svg.png" alt="diamond icon">
-       <span class="offers-text">BRAX GIRL
-GUARANTEE <a class="learn-more">Learn More...</a></span>
-     </div>
-   </div>
-   
-   <div class="offers">
-     <div class="offers-content">
-       <img class="svgs" src="warranty-svg.png"  alt="warranty-svg">
-       <span class="offers-text">BRAX GIRL
-WARRANTY <a class="learn-more">Learn More...</a></span>
-     </div>
-   </div>
-   
-   <div class="offers">
-     <div class="offers-content">
-       <img class="svgs" src="promise-svg.png" alt="promise-svg">
-       <span class="offers-text">BRAX GIRL
-PROMISE <a class="learn-more">Learn More...</a></span>
-     </div>
-   </div>
-    <article>
-   <p>
-     Brax prides itself on quality, not only in regards to our jewelry, but also the care we provide for each and every customer that shops with us.
-   </p>
-   <button>View services</button>
- </article>
- </section>
- <section class="company-services">
-   <div class="column-box">
-  <div class="services-img"><img src="ads2.jpg" alt="couple-photo"></div>
-  <div class="services-descrption">
-    <h1>Brax Fine Jewelry</h1>
-    <h3>since 2005</h3>
-    <p id="biography">Welcome to Brax Jewelers, where since 2005 we've built our reputation on providing the finest diamond engagement rings and jewelry with complete transparency, honest guidance, and exceptional customer service that has earned the trust of thousands of satisfied customers throughout Orange County.
-<br>Our experienced jewelry consultants are dedicated to helping you find the perfect piece through personalized, step-by-step guidance and professional expertise, ensuring you receive outstanding quality and value while becoming part of our extended family of happy customers.</p>
-  </div>
-</div>
-
-   <div class="column-box">
-     <div class="services-img"><img src="consultation.jpg" alt="consultation"></div>
-     <div class="services-descrption">
-       <h1>Consult with a</h1>
-       <h3>jewelry specialist</h3>
-       <p>We understand that picking the right piece of jewelry can be tricky at times. Let our team our expert jewelry specialists guide you with your jewelry buying journey.</p>
-       <button>BOOK AN  APPOINTMENT</button>
-     </div>
-   </div>
-   
-   <div class="column-box">
-     <div class="services-img"><img src="customisation-img.jpg" alt="customisation"></div>
-     <div  class="services-descrption">
-       <h1>Create a Unqiue</h1>
-<h3>custom designed piece</h3>
-       <p id="ring-taste">Explore the endless possibilities of gorgeous jewelry with a hand crafted piece from our talented team of designers. Whether looking for someone special or as a treat for yourself, this new addition will be ready for stunning looks in no time.</p>
-       <button>DESIGN YOUR RING</button>
-     </div>
-   </div>
-   
-   <div class="column-box">
-     <div class="services-img"><img src="braxrings.jpg" alt="braxrings"></div>
-     <div class="services-descrption">
-       <h1>Dazzling Engagement</h1>
-       <h3>at your fingertips</h3>
-       <p id="ring-taste">Celebrate your love with a stunning engagement ring from our collection. With so many styles and designs to choose from, you can find the perfect ring to symbolize this next chapter in your life.</p>
-       <button>Shop Rings Now</button>
-     </div>
-   </div>
-  
-   <div class="priceranges">
-     <div class="Prices">
-       <h3>Jewellery Under</h3>
-       <p>$100</p>
-       </div>
-     <div class="Prices">
-       <h3>Jewellery Under</h3>
-       <p>$250</p>
-       </div>
-     <div class="Prices">
-       <h3>Jewellery Under</h3>
-       <p>$5,000</p>
-       </div>
-     <div class="Prices">
-       <h3>Jewellery Under</h3>
-       <p>$100,000</p>
-       </div>
-     <div class="Prices">
-       <h3>Jewellery Under</h3>
-       <p>$200,000</p>
-       </div>
-     <div class="Prices">
-       <h3>Jewellery Over</h3>
-       <p>$500,000,000</p>
-       </div>
-   </div>
- </section><!-- Companyservices -->
- <section class="paymentoffer-section">
-   <div class="offers">
-     <div class="offers-content">
-       <img class="svgs" src="financialoption-svg.png" alt="financialoption-icon">
-       <span class="offers-text">FINANCING
-OPTIONS <a class="learn-more">Learn More...</a></span>
-           </div>
-         </div>
-
-<div class="offers">
-  <div class="offers-content">
-    <img class="svgs" src="maintenance-svg.png" alt="maintenance-icon">
-<span class="offers-text">JEWELRY
-REPAIR <a class="learn-more">Learn More...</a></span>
-           </div>
-         </div>
-
-         <div class="offers">
-           <div class="offers-content">
-             <img class="svgs" src="watch-svg.png" alt="watch-icon">
-             <span class="offers-text">WATCH
-REPAIR <a class="learn-more">Learn More...</a></span>
-           </div>
-         </div>
-         <article>
-           <p>
-             Whether you're looking to get a precious ring shining like new again or in search watch repairs, we offer a wide range of in-house services to get your jewelry looking perfect once again.
-           </p>
-           <button>View all services</button>
-         </article>
-     </section> <!-- Paymentoffer-section -->
-   <section class="ads">
-   <img id="ads2" src="braxmain.jpg" alt="diamond ring"> <!-- Ads -->
- </section> <!-- Ads -->
   <footer>
-    <div class="closing-remarks">
-   <a>Return Policy</a>
-   <a>Privacy Policy</a>
-   <a>Terms & Conditions</a>
-   <a>Accessibility Statement</a>
-   <p>© 2026 Brax Jewelers. All Rights Reserved.</p>
-   <p>Powered by: Punchmark</p>
-   </div>
+    <nav class="footer-links" aria-label="Policies">
+      <a>Return Policy</a><a>Privacy Policy</a><a>Terms &amp; Conditions</a><a>Accessibility Statement</a>
+    </nav>
+    <div class="footer-meta"><p>© 2026 Brax Jewelers. All Rights Reserved.</p><p>Powered by: Punchmark</p></div>
   </footer>
 </body>
-
 </html>
-
